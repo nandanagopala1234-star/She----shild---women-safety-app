@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff4b2b, #ff416c);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px #000;
+        }
+        button {
+            background-color: #ffdd00;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 2px 2px #000;
+        }
+        button:hover {
+            background-color: #ffd700;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🛡 Women Safety App</h1>
+
+    <button onclick="playSiren()">🔊 Activate Siren</button>
+    <button onclick="sendSOS()">📩 Send SOS</button>
+    <button onclick="shareLocation()">📍 Share Location</button>
+    <button onclick="callPolice()">📞 Call Police</button>
+
+    <div id="status"></div>
+
+    <audio id="sirenAudio" src="https://www.soundjay.com/button/sounds/beep-07.mp3" preload="auto"></audio>
+
+    <script>
+        // Play siren
+        function playSiren() {
+            const audio = document.getElementById('sirenAudio');
+            audio.loop = true;
+            audio.play();
+            document.getElementById('status').innerText = "🚨 Siren activated!";
+        }
+
+        // Stop siren
+        function stopSiren() {
+            const audio = document.getElementById('sirenAudio');
+            audio.pause();
+            audio.currentTime = 0;
+            document.getElementById('status').innerText = "Siren stopped.";
+        }
+
+        // Send SOS via API (mock example)
+        function sendSOS() {
+            // In real app, you can integrate Twilio, Firebase, or Email API
+            alert("SOS sent to your emergency contacts!");
+            document.getElementById('status').innerText = "📩 SOS sent!";
+        }
+
+        // Share location
+        function shareLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    const locationURL = `https://www.google.com/maps?q=${lat},${lon}`;
+                    alert("Location shared: " + locationURL);
+                    document.getElementById('status').innerHTML = `📍 Location shared: <a href="${locationURL}" target="_blank">View on map</a>`;
+                }, () => {
+                    alert("Unable to get location.");
+                });
+            } else {
+                alert("Geolocation not supported.");
+            }
+        }
+
+        // Call police
+        function callPolice() {
+            const policeNumber = "100"; // Change based on your country
+            window.location.href = `tel:${policeNumber}`;
+        }
+    </script>
+
+</body>
+</html>
